@@ -1,0 +1,24 @@
+#
+# Copyright (C) 2019 The Linux Foundation. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# DERIVED — verbatim device/mount/fstype/flags from the CLO platform tree:
+#   clo/la/platform/vendor/qcom/parrot66 @ qcom-devices.lnx.15.0.r4-rel
+#   file: recovery.fstab  (A/B + Virtual A/B variant)
+#
+# A/B with Virtual A/B is mandatory for this SoC (parrot66.mk sets
+# ENABLE_AB=true and ENABLE_VIRTUAL_AB=true), so the non-A/B fstab in the
+# same repo is intentionally not used.
+
+#<src>                                                  <mnt_point>            <type>  <mnt_flags and options>                                                              <fs_mgr_flags>
+system                                                   /system                ext4    ro,barrier=1,discard                                                                 wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+system_ext                                               /system_ext            ext4    ro,barrier=1,discard                                                                 wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+product                                                  /product               ext4    ro,barrier=1,discard                                                                 wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+vendor                                                   /vendor                ext4    ro,barrier=1,discard                                                                 wait,slotselect,avb,logical,first_stage_mount
+odm                                                      /odm                   ext4    ro,barrier=1,discard                                                                 wait,slotselect,avb,logical,first_stage_mount
+/dev/block/bootdevice/by-name/metadata                   /metadata              f2fs    noatime,nosuid,nodev,discard                                                          wait,check,formattable,wrappedkey,first_stage_mount
+/dev/block/bootdevice/by-name/userdata                   /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier    latemount,wait,check,formattable,fileencryption=ice,wrappedkey,keydirectory=/metadata/vold/metadata_encryption,quota,reservedsize=128M,sysfs_path=/sys/devices/platform/soc/1d84000.ufshc,checkpoint=fs
+/dev/block/mmcblk0p1                                     /sdcard                vfat    nosuid,nodev                                                                         wait
+/dev/block/bootdevice/by-name/boot                       /boot                  emmc    defaults                                                                             defaults
+/dev/block/bootdevice/by-name/misc                       /misc                  emmc    defaults                                                                             defaults
