@@ -19,3 +19,6 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 
 # ---------------------------------------------------------------- SEPolicy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
+# ------------------------------------------------------- Vendor blobs
+include vendor/xiaomi/sky/BoardConfigVendor.mk
