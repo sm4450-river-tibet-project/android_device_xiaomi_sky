@@ -5,7 +5,13 @@
 #
 
 # Inherit from the SM4450 common product configuration.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
 $(call inherit-product, device/xiaomi/sm4450-common/sm4450-common.mk)
+
+# Inherit the stock proprietary blobs extracted for sky.
+$(call inherit-product, vendor/xiaomi/sky/sky-vendor.mk)
 
 # Inherit from the common LineageOS configuration.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
