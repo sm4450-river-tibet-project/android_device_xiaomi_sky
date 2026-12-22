@@ -5,10 +5,11 @@
 #
 # Device-specific board configuration for the Redmi 12 5G (sky, SM4450).
 
-DEVICE_PATH := device/xiaomi/sky
-
 # Inherit the SM4450 common board configuration.
 include device/xiaomi/sm4450-common/BoardConfigCommon.mk
+
+# The common board config redefines DEVICE_PATH; point it back at sky.
+DEVICE_PATH := device/xiaomi/sky
 
 # --------------------------------------------------------------- Target id
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
