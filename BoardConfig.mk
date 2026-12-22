@@ -13,11 +13,6 @@ include device/xiaomi/sm4450-common/BoardConfigCommon.mk
 # --------------------------------------------------------------- Target id
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 
-# ------------------------------------------------------------- Kernel extras
-# AUTHORED — sky is the ravelin SKU of the parrot platform.
-TARGET_KERNEL_DTS := ravelin
-TARGET_KERNEL_CONFIG := vendor/sky_perf.config
-
 # ---------------------------------------------------------------- Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 
