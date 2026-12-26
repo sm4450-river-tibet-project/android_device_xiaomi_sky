@@ -35,3 +35,6 @@ TARGET_SCREEN_WIDTH := 1080
 
 # DEBUG: pre-authorize our adb key in recovery ramdisk
 PRODUCT_ADB_KEYS := device/xiaomi/sky/adb_keys
+
+# Recovery minui DRM pixel format (4-byte needed; otherwise 16bpp buffer overruns)
+PRODUCT_PROPERTY_OVERRIDES += ro.minui.pixel_format=RGBX_8888
