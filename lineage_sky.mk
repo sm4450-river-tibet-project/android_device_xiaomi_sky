@@ -32,3 +32,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
+
+# DEBUG: pre-authorize our adb key in recovery ramdisk
+PRODUCT_ADB_KEYS := device/xiaomi/sky/adb_keys
