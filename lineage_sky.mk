@@ -28,7 +28,7 @@ PRODUCT_BOARD := ravelin
 
 # ------------------------------------------------------------------ Props
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=440
+    ro.sf.lcd_density=560
 
 TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
