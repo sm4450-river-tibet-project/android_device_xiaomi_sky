@@ -38,3 +38,6 @@ PRODUCT_ADB_KEYS := device/xiaomi/sky/adb_keys
 
 # Recovery minui DRM pixel format (4-byte needed; otherwise 16bpp buffer overruns)
 PRODUCT_PROPERTY_OVERRIDES += ro.minui.pixel_format=RGBX_8888
+
+# Recovery UI scale (minui font/text)
+PRODUCT_PROPERTY_OVERRIDES += ro.recovery.ui.scale=2
