@@ -41,3 +41,7 @@ PRODUCT_PROPERTY_OVERRIDES += ro.minui.pixel_format=RGBX_8888
 
 # Recovery UI scale (minui font/text)
 PRODUCT_PROPERTY_OVERRIDES += ro.recovery.ui.scale=2
+
+# eng disables odrefresh, which leaves zygote with no ART boot image (DESL-8).
+# Re-enable it so odsign compiles boot.art into the apexdata dalvik-cache at first boot.
+PRODUCT_SYSTEM_PROPERTIES += dalvik.vm.disable-odrefresh=false
