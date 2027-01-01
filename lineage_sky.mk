@@ -4,6 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# eng defaults OVERRIDE_DISABLE_DEXOPT_ALL to true in runtime_libart.mk, which sets
+# dalvik.vm.disable-odrefresh=true and leaves zygote with no ART boot image (DESL-8).
+# Keep dexpreopt enabled so the boot image is built at build time instead.
+OVERRIDE_DISABLE_DEXOPT_ALL := false
+
 # Inherit from the SM4450 common product configuration.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -42,6 +47,3 @@ PRODUCT_PROPERTY_OVERRIDES += ro.minui.pixel_format=RGBX_8888
 # Recovery UI scale (minui font/text)
 PRODUCT_PROPERTY_OVERRIDES += ro.recovery.ui.scale=2
 
-# eng disables odrefresh, which leaves zygote with no ART boot image (DESL-8).
-# Re-enable it so odsign compiles boot.art into the apexdata dalvik-cache at first boot.
-PRODUCT_SYSTEM_PROPERTIES += dalvik.vm.disable-odrefresh=false
